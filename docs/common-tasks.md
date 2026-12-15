@@ -54,7 +54,7 @@ The site reports these taps through `src/scripts/track.ts`:
 
 | Event | When | Details sent |
 |---|---|---|
-| `order_open` | An Order button opens the order popup | `placement` (where the button is, e.g. `hero`, `nav`, `special: The Owl Box`) |
+| `order_open` | An Order button opens the order popup | `placement` (where the button is, e.g. `hero`, `nav`, `special: Box Combo`) |
 | `order_choice` | Pickup or a delivery app is chosen in the popup | `method` (`pickup` / `delivery`), `app` (e.g. `Grubhub`), `placement` of the Order button that opened it |
 | `call_click` | A phone link is tapped | `placement` |
 | `directions_click` | A Google Maps link is tapped | `placement` |
