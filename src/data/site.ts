@@ -133,19 +133,19 @@ export const KATI_ROLLS = [
 ];
 
 export const CHEESESTEAKS = [
-  { name: 'Beef', price: '12.99', desc: 'Provolone, grilled onions, green bell peppers' },
-  { name: 'Chicken', price: '12.99', desc: 'American, grilled onions, buffalo sauce' },
+  { name: 'Beef', price: '14.99', desc: 'Provolone, grilled onions, green bell peppers' },
+  { name: 'Chicken', price: '14.99', desc: 'American, grilled onions, buffalo sauce' },
 ];
 
 export const MUNCHIES = [
-  { name: 'Grilled Cheese', price: '4.99' },
+  { name: 'Grilled Cheese', price: '5.99' },
   { name: 'Tomato Soup', price: '2.99' },
-  { name: 'Grilled PB&J', price: '2.99' },
+  { name: 'Grilled PB&J', price: '5.99' },
   { name: 'Chicken Nuggets', price: '5.99', desc: '6 pieces' },
   { name: 'Not’so Nachos', price: '5.99 / 12.99', desc: 'Doritos, colby jack, jalapeño, red onions, black olives, hot sauce, ranch' },
-  { name: 'Fries / Tots', price: '3.99', desc: ['Add cajun', 'Add cheese +2.00'] },
+  { name: 'Fries / Tots', price: '3.99 / 5.99', desc: ['Add cajun', 'Add cheese +2.00'] },
   { name: 'Mac & Cheese Balls', price: '8.99', desc: '2 pieces' },
-  { name: 'Mozzarella Sticks', price: '3.99' },
+  { name: 'Mozzarella Sticks', price: '5.99' },
   { name: 'Brownies', price: '1.99' },
 ];
 
