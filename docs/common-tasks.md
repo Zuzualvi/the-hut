@@ -11,6 +11,7 @@ All prices live only in `src/data/site.ts`. Everything that shows a price (menu 
 | Sub prices (half / whole) | `SUB_PRICES` only |
 | Any other price | That item in `site.ts` only. The home page cards work out their own price ("12.99", or "From 2.99" for the cheapest item). |
 | Hours | `HOURS` (both the display text and the `open` times for Google). "Open till 1AM" also appears in the hero sticker art, the hero's screen-reader text (`sections/Hero.astro`), and the Our Vibe badge (`sections/OurVibe.astro`, art + alt text). |
+| Holiday closures | `HOLIDAY_CLOSURES` only (the holiday hours popup, its buttons and the snowfall read it) |
 | Address | `ADDRESS` (Find Us, Hungry Yet, the footer, the map link and Google's business details all read it). If the shop moves, also update the map pin in `GEO` next to it. |
 | Phone | `PHONE` only (Find Us, the catering page, the footer and Google's business details) |
 | Ordering links | `ORDER`: `pickup` (Toast) and `delivery` (DoorDash, Grubhub, Uber Eats). Every Order button opens the order popup (`OrderPopup.astro`), which lists them; Google's business details list them too. |
@@ -36,6 +37,15 @@ Text that's part of an illustration (the "Open till 1AM" sticker and badge, "Est
 1. Edit `HOURS` in `src/data/site.ts`. Each entry has what the site shows (`days: 'Mon–Thu'`, `time: '11AM – 10PM'`) and the same hours for Google (`open`: full day names and 24-hour `opens` / `closes`; a close earlier than the open means after midnight). Update both. A closed day has no `open`.
 2. Hours show in Find Us (home) and Hungry Yet (menu and catering pages), and in search results via the business details in `src/layouts/Layout.astro`.
 3. If the late-night closing time changes, the "Open till 1AM" art and its text need updating too (see the table above).
+
+## Holiday closures
+
+Days the shop is closed outside its usual hours (holidays, vacations).
+
+1. Edit `HOLIDAY_CLOSURES` in `src/data/site.ts`: one entry per run of closed days, `{ from: '2026-12-24', to: '2026-12-26' }` (first and last closed day, YYYY-MM-DD). A single day has the same `from` and `to`. The weekdays and labels ("Thu–Sat", "Dec 24–26") are worked out from the dates.
+2. While any closure is still ahead, every page shows the holiday hours popup once per visit, a "Holiday hours" button under the hours (Find Us, Hungry Yet) reopens it, and the snowfall runs. Each closure drops off the day after it ends; the day after the last one, everything disappears on its own, judged by Glassboro time in the visitor's browser. Old entries can stay until the next edit.
+3. The popup's copy is in `src/components/HolidayPopup.astro`. Snowfall suits winter holidays only; for other closures, remove `<Snowfall />` from `src/layouts/Layout.astro` or ask the owners.
+4. Google Maps and Search show the hours set in the owners' Google Business Profile, not the site. Remind them to add the holiday hours there too.
 
 ## Change the specials
 
