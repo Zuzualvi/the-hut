@@ -1,0 +1,70 @@
+---
+// Holiday hours popup (dates in HOLIDAY_CLOSURES, src/data/site.ts). Opens on its own once per
+// visit while a closure is still ahead; `HolidayHoursButton` next to the hours reopens it.
+import Popup from './Popup.astro';
+import StackedText from './StackedText.astro';
+import PillButton from './PillButton.astro';
+import { HOLIDAYS, HOLIDAYS_UNTIL } from '../data/holiday';
+---
+
+{
+  HOLIDAYS_UNTIL && (
+    <Popup id="holiday-popup" labelledby="holiday-popup-title" data-holiday-until={HOLIDAYS_UNTIL}>
+      <div class="flex flex-col gap-2">
+        <StackedText as="h2" id="holiday-popup-title" designSize={40} layers={5} class="title text-green">
+          Holiday hours
+        </StackedText>
+        <p class="text-[16px] leading-normal text-balance md:text-[18px]">Happy holidays! We’re taking a few days off.</p>
+      </div>
+
+      <ul class="flex flex-col gap-4">
+        {HOLIDAYS.map((c) => (
+          <li data-holiday-until={c.to} class="flex flex-col">
+            <div class="flex items-baseline gap-2.5 md:gap-3.5">
+              <p class="font-display text-[22px] leading-[1.2] text-green md:text-[28px]">{c.dates}</p>
+              <span class="leader text-brown" aria-hidden="true" />
+              <p class="shrink-0 font-label text-[17px] uppercase text-brown md:text-[20px]">Closed</p>
+            </div>
+            <p class="text-[15px] leading-normal md:text-[16px]">{c.days}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-col gap-2.5">
+        <PillButton popovertarget="holiday-popup" popovertargetaction="hide" variant="mustard" size="xl" class="w-full">
+          Got it
+        </PillButton>
+        <p class="text-center text-[15px] leading-normal md:text-[16px]">Regular hours on all other days.</p>
+      </div>
+    </Popup>
+  )
+}
+
+<script>
+  import { easternToday } from '../scripts/dates';
+  import { isOpen, showPopup } from '../scripts/popup';
+
+  // Hide closures that are over, and the popup and its buttons once the last one is.
+  const today = easternToday();
+  document.querySelectorAll<HTMLElement>('[data-holiday-until]').forEach((el) => {
+    if ((el.dataset.holidayUntil ?? '') < today) el.hidden = true;
+  });
+
+  // Open it once per visit, a moment after the page appears, unless another popup is already open.
+  const popup = document.getElementById('holiday-popup');
+  if (popup && !popup.hidden) {
+    const key = 'hut-holiday-popup';
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(key) === popup.dataset.holidayUntil;
+      sessionStorage.setItem(key, popup.dataset.holidayUntil ?? '');
+    } catch {
+      // Storage blocked (some private modes): show it on every page instead.
+    }
+    if (!seen) {
+      setTimeout(() => {
+        if (![...document.querySelectorAll<HTMLElement>('.popup')].some(isOpen)) showPopup(popup, true);
+      }, 700);
+    }
+  }
+</script>
