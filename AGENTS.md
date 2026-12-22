@@ -18,12 +18,12 @@ This repo is the single source of truth for the site: content, code and design. 
 
 | Path | What it is |
 |---|---|
-| `src/data/site.ts` | All content: menu, prices, hours, specials, links, ordering links (`ORDER`) |
+| `src/data/site.ts` | All content: menu, prices, hours, holiday closures, specials, links, ordering links (`ORDER`) |
 | `src/pages/index.astro`, `src/pages/menu.astro`, `src/pages/catering.astro`, `src/pages/privacy.astro` | The pages; each is a list of sections |
 | `src/components/sections/` | Home page sections (Hero, Marquees, Menu, Specials, Our Vibe, Find Us, Footer) |
 | `src/components/menu-page/` | Menu page sections (the catering page reuses `HungryYet`) |
 | `src/components/catering/` | Catering page sections |
-| `src/components/` | Shared pieces: `Nav`, `PillButton`, `OrderPopup`, `StackedText`, `DripBand`, `Art` |
+| `src/components/` | Shared pieces: `Nav`, `PillButton`, `Popup`, `OrderPopup`, `HolidayPopup`, `HolidayHoursButton`, `Snowfall`, `StackedText`, `DripBand`, `Art` |
 | `src/styles/global.css` | Color and font tokens, shared CSS (`.edge-art`, `.leader`) |
 | `src/styles/motion.css`, `src/scripts/motion.ts`, `src/scripts/drips.ts` | Ambient animation, scroll reveals, stretchy drips |
 | `src/scripts/track.ts` | Reports Order, call and directions taps to Google Analytics (see `docs/common-tasks.md` → Analytics) |
