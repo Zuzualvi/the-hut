@@ -5,13 +5,14 @@ import Popup from './Popup.astro';
 import StackedText from './StackedText.astro';
 import PillButton from './PillButton.astro';
 import { HOLIDAYS, HOLIDAYS_UNTIL } from '../data/holiday';
+import { HOME_URL } from '../data/site';
 ---
 
 {
   HOLIDAYS_UNTIL && (
     <Popup id="holiday-popup" labelledby="holiday-popup-title" data-holiday-until={HOLIDAYS_UNTIL}>
       <div class="flex flex-col gap-2">
-        <StackedText as="h2" id="holiday-popup-title" designSize={40} layers={5} class="title text-green">
+        <StackedText as="h2" id="holiday-popup-title" designSize={40} layers={5} depth="mustard" class="title text-green">
           Holiday hours
         </StackedText>
         <p class="text-[16px] leading-normal text-balance md:text-[18px]">Happy holidays! We’re taking a few days off.</p>
@@ -34,7 +35,9 @@ import { HOLIDAYS, HOLIDAYS_UNTIL } from '../data/holiday';
         <PillButton popovertarget="holiday-popup" popovertargetaction="hide" variant="mustard" size="xl" class="w-full">
           Got it
         </PillButton>
-        <p class="text-center text-[15px] leading-normal md:text-[16px]">Regular hours on all other days.</p>
+        <p class="text-center text-[15px] leading-normal md:text-[16px]">
+          <a href={`${HOME_URL}#find-us`} class="font-semibold text-green underline underline-offset-4">Regular hours</a> on all other days.
+        </p>
       </div>
     </Popup>
   )
@@ -48,6 +51,12 @@ import { HOLIDAYS, HOLIDAYS_UNTIL } from '../data/holiday';
   const today = easternToday();
   document.querySelectorAll<HTMLElement>('[data-holiday-until]').forEach((el) => {
     if ((el.dataset.holidayUntil ?? '') < today) el.hidden = true;
+  });
+
+  // Following the "Regular hours" link closes the popup so the hours are in view.
+  const holidayPopup = document.getElementById('holiday-popup');
+  holidayPopup?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) showPopup(holidayPopup, false);
   });
 
   // Open it once per visit, a moment after the page appears, unless another popup is already open.

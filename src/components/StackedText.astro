@@ -10,13 +10,15 @@ interface Props {
   designSize: number; // font size at full desktop size (1440px wide), px
   layers: number;
   outline?: boolean;
+  /** Extrusion color. Default: brown, or ink with `outline`. Mustard keeps green titles crisp on cream (the popups). */
+  depth?: 'brown' | 'ink' | 'mustard';
   class?: string;
   id?: string;
 }
 
-const { as: Tag = 'h2', designSize, layers, outline = false, class: className = '', id, ...rest } = Astro.props;
+const { as: Tag = 'h2', designSize, layers, outline = false, depth, class: className = '', id, ...rest } = Astro.props;
 const step = 0.9 / designSize;
-const depthColor = outline ? 'var(--color-ink)' : 'var(--color-brown)';
+const depthColor = `var(--color-${depth ?? (outline ? 'ink' : 'brown')})`;
 const shadow = Array.from({ length: layers }, (_, i) => {
   const d = ((i + 1) * step).toFixed(4);
   return `${d}em ${d}em 0 ${depthColor}`;
