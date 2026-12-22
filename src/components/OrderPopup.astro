@@ -8,7 +8,7 @@ import { ORDER } from '../data/site';
 ---
 
 <Popup id="order-popup" labelledby="order-popup-title">
-  <StackedText as="h2" id="order-popup-title" designSize={40} layers={5} class="title text-green">Pickup or delivery?</StackedText>
+  <StackedText as="h2" id="order-popup-title" designSize={40} layers={5} depth="mustard" class="title text-green">Pickup or delivery?</StackedText>
 
   <div class="flex flex-col gap-2.5">
     <PillButton href={ORDER.pickup} external variant="mustard" size="xl" class="w-full" data-track="order_choice" data-method="pickup" data-app="Toast">Pickup</PillButton>
