@@ -3,6 +3,7 @@ import owlMark from '../assets/art/nav/logo-owl-mark.svg';
 import wordmark from '../assets/art/nav/logo-wordmark.svg';
 import PillButton from './PillButton.astro';
 import OrderPopup from './OrderPopup.astro';
+import HolidayPopup from './HolidayPopup.astro';
 import { NAV_LINKS, HOME_URL } from '../data/site';
 
 interface Props {
@@ -63,6 +64,7 @@ const { current } = Astro.props;
 </header>
 
 <OrderPopup />
+<HolidayPopup />
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

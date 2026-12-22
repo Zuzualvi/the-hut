@@ -71,6 +71,15 @@ export const HOURS: { days: string; time: string; open?: { days: string[]; opens
   { days: 'Sun–Mon', time: 'Closed' },
 ];
 
+// Holiday closures outside the usual hours: first and last closed day (YYYY-MM-DD, Glassboro time).
+// While any is still ahead, a popup lists them once per visit and a "Holiday hours" button sits
+// next to the hours. Each date drops off the day after it ends, and everything is gone the day
+// after the last one, with no change needed here. Weekdays and labels are worked out from the dates.
+export const HOLIDAY_CLOSURES: { from: string; to: string }[] = [
+  { from: '2026-12-24', to: '2026-12-26' },
+  { from: '2026-12-31', to: '2027-01-02' },
+];
+
 export const SPECIALS = [
   {
     tag: 'Half sub combo',

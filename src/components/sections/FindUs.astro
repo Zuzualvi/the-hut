@@ -2,6 +2,7 @@
 // Find Us: address, hours, contact links and the street map.
 import StackedText from '../StackedText.astro';
 import PillButton from '../PillButton.astro';
+import HolidayHoursButton from '../HolidayHoursButton.astro';
 import { ADDRESS, PHONE, HOURS, MAPS_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../data/site';
 
 import scallop from '../../assets/art/findus/scallop.svg';
@@ -32,6 +33,7 @@ import mapBlob from '../../assets/art/findus/map-blob.svg';
               ))
             }
           </dd>
+          <HolidayHoursButton class="mt-4" />
         </div>
         <div>
           <dt class="label">Contact</dt>

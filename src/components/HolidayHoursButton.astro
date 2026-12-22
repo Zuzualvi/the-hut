@@ -1,0 +1,20 @@
+---
+// "Holiday hours" button that reopens the holiday popup. Place it next to the hours; it disappears
+// with the popup once the holiday closures are over.
+import PillButton from './PillButton.astro';
+import { HOLIDAYS_UNTIL } from '../data/holiday';
+
+interface Props {
+  [attr: `data-${string}`]: string | undefined;
+  class?: string;
+}
+const { class: className = '', ...data } = Astro.props;
+---
+
+{
+  HOLIDAYS_UNTIL && (
+    <PillButton popovertarget="holiday-popup" class={className} data-holiday-until={HOLIDAYS_UNTIL} {...data}>
+      Holiday hours
+    </PillButton>
+  )
+}

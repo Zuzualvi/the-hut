@@ -4,6 +4,9 @@ interface Props {
   href?: string;
   /** Opens the order popup (pickup or delivery) instead of following a link. */
   order?: boolean;
+  /** Opens (or with `popovertargetaction="hide"`, closes) the popup with this id instead of following a link. */
+  popovertarget?: string;
+  popovertargetaction?: 'show' | 'hide' | 'toggle';
   /** Where this Order button sits (e.g. "hero"), reported to Analytics with each tap. */
   placement?: string;
   variant?: 'cream' | 'mustard' | 'ink';
@@ -12,7 +15,7 @@ interface Props {
   class?: string;
 }
 
-const { href, order = false, placement, variant = 'cream', size = 'md', external = false, class: className = '', ...data } = Astro.props;
+const { href, order = false, popovertarget, popovertargetaction, placement, variant = 'cream', size = 'md', external = false, class: className = '', ...data } = Astro.props;
 
 const variants = {
   cream: 'bg-cream text-ink',
@@ -35,6 +38,10 @@ const classes = [
 {
   order ? (
     <button type="button" popovertarget="order-popup" class:list={classes} data-track="order_open" data-placement={placement} {...data}>
+      <slot />
+    </button>
+  ) : popovertarget ? (
+    <button type="button" popovertarget={popovertarget} popovertargetaction={popovertargetaction} class:list={classes} {...data}>
       <slot />
     </button>
   ) : (
