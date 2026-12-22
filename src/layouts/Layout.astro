@@ -6,6 +6,7 @@ import '../styles/motion.css';
 import shrikhandFont from '@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2?url';
 import titanOneFont from '@fontsource/titan-one/files/titan-one-latin-400-normal.woff2?url';
 import { SITE_NAME, PHONE, ADDRESS, GEO, HOURS, HOME_URL, MENU_URL, INSTAGRAM_URL, ORDER, GTM_ID } from '../data/site';
+import Snowfall from '../components/Snowfall.astro';
 
 interface Props {
   title?: string;
@@ -109,6 +110,7 @@ const business = {
   </head>
   <body>
     <slot />
+    {!noindex && <Snowfall />}
     <script>
       import '../scripts/motion';
       import '../scripts/track';
